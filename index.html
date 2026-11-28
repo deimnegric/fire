@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ec">
+<title>ATATÜRK CD. FİRE TAKİP</title>
+<link rel="icon" type="image/png" href="2.png">
+<link rel="apple-touch-icon" href="2.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#f4f1ec; --card:#ffffff; --ink:#3a4350; --muted:#8a93a0; --line:#ece8e1;
+  --primary:#e8a898; --primary-d:#cc826e; --sage:#9dbfae; --sage-bg:#e7f1ec;
+  --rose:#e7b4b4; --rose-bg:#faecec; --sand:#f1ece3; --amber:#e9cf9c;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+.container{max-width:480px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+header h1{font-size:15px;letter-spacing:.6px;margin:0;font-weight:700}
+.status{font-size:11px;padding:4px 10px;border-radius:99px;background:var(--sage-bg);color:#5d8a74}
+.status.off{background:#fbf1dc;color:#a98334}
+.box{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(80,70,50,.06)}
+.box h3{margin:0 0 12px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.box h3 small{font-weight:600;color:var(--muted);font-size:11px}
+input,select{width:100%;padding:13px 14px;margin:5px 0;border:1.5px solid var(--line);border-radius:12px;background:#fcfbf9;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--primary);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font-family:inherit;border:none;cursor:pointer;color:var(--ink);transition:.15s}
+button:active{transform:scale(.97)}
+.btn{padding:14px;border-radius:12px;font-weight:700;font-size:14px;width:100%}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-soft{background:var(--sand);color:var(--ink)}
+.btn-sage{background:var(--primary-d);color:#fff}
+.seg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;padding:10px 6px;border-radius:99px;background:var(--sand);font-size:12px;font-weight:600;white-space:nowrap}
+.seg button.on{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(204,130,110,.3)}
+.seg.cats button{flex:1 0 28%}
+.chips{display:flex;gap:6px;margin:4px 0 2px}
+.chips button{flex:1;padding:8px 0;border-radius:10px;background:var(--sage-bg);color:#4f7a66;font-size:12px;font-weight:700}
+.lbl{font-size:11px;color:var(--muted);margin:10px 2px 0;font-weight:600}
+#reader{width:100%;border-radius:14px;overflow:hidden;margin-bottom:10px}
+#reader:empty{display:none}
+.scan-btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;background:#fff}
+.i-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.i-name{font-weight:700;font-size:14px;word-break:break-word}
+.i-fire{font-weight:800;color:var(--primary-d);white-space:nowrap;font-size:14px}
+.i-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px;font-size:12px;color:var(--muted)}
+.tag{background:var(--sand);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;color:#6b7280}
+.tag.cat{background:var(--sage-bg);color:#4f7a66}
+.tag.rate{background:#fbefc7;color:#9a7416}
+.code{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;font-weight:600;margin-right:4px}
+.i-top{align-items:center}
+.hist{display:none;margin-top:10px;padding:10px;background:var(--bg);border-radius:10px;font-size:11px;color:#6b7280}
+.hist.show{display:block}
+.hist div{padding:3px 0;border-bottom:1px dashed var(--line)}
+.hist div:last-child{border:none}
+.acts{display:flex;gap:6px;margin-top:10px}
+.acts button{flex:1;padding:8px;border-radius:10px;font-size:12px;font-weight:600;background:var(--sand)}
+.acts .del{background:#ebe8e3;color:#7a828d}
+.item.editing{border-color:var(--primary);box-shadow:0 0 0 3px rgba(232,168,152,.25)}
+.item.editing input,.item.editing select{margin:4px 0;padding:10px 12px;font-size:13px}
+.sums{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.sums span{font-size:11px;background:var(--sand);padding:4px 10px;border-radius:99px;font-weight:600;color:#6b7280}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid var(--line);font-weight:800;font-size:16px;color:var(--primary-d)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:14px 0}
+.period{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;background:#fff}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;cursor:pointer}
+.p-name{font-weight:700;font-size:14px}
+.p-date{font-size:11px;color:var(--muted);margin-top:3px}
+.p-total{font-weight:800;color:var(--primary-d);text-align:right;font-size:15px}
+.p-total small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.p-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line);background:#fdfcfa}
+.p-body.show{display:block}
+.p-body .item{margin-top:9px}
+.p-acts{display:flex;gap:6px;margin-top:12px}
+.p-acts button{flex:1;padding:9px 4px;border-radius:10px;font-size:12px;font-weight:600;background:var(--sand)}
+.p-acts .del{background:#ebe8e3;color:#7a828d}
+.banner{background:#fbf3df;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:#8a6d25;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.banner button{background:var(--amber);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(58,67,80,.4);display:none;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(2px)}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px}
+.sheet p{margin:0 0 8px;color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---- ateş animasyonları ---- */
+/* çöp kovası: arada bir sallanır */
+@keyframes flicker{
+  0%,65%,100%{transform:rotate(0)}
+  72%{transform:rotate(-12deg) translateY(-1px)}
+  80%{transform:rotate(9deg)}
+  88%{transform:rotate(-5deg)}
+  94%{transform:rotate(2deg)}
+}
+@keyframes glow{
+  0%,100%{box-shadow:0 2px 8px rgba(232,168,152,.18)}
+  50%{box-shadow:0 4px 18px rgba(232,168,152,.5)}
+}
+/* ürünler çöpe düşer */
+@keyframes rise{
+  0%{opacity:0;transform:translate(0,-10px) rotate(0) scale(.7)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.5)}
+}
+/* yeni kalem yukarıdan çöp listesine düşer */
+@keyframes ignite{
+  0%{opacity:0;transform:translateY(-22px) rotate(-3deg) scale(1.04);background:#f1ece3}
+  60%{opacity:1;transform:translateY(3px) rotate(1deg)}
+  100%{transform:none;background:#fff}
+}
+.i-fire::before,.total span:last-child::before,.p-total::before,
+.btn-primary::before,.btn-sage::before{
+  content:"🗑️";display:inline-block;margin-right:4px;font-size:.95em;
+  transform-origin:50% 100%;animation:flicker 2.8s ease-in-out infinite;
+}
+.total span:last-child::before{font-size:1.1em}
+.p-total::before{display:block;margin:0 0 -2px auto;width:max-content}
+.btn-primary,.btn-sage{animation:glow 2.4s ease-in-out infinite}
+.item.new{animation:ignite .9s ease-out}
+.spark{position:fixed;pointer-events:none;z-index:70;font-size:16px;animation:rise .85s ease-out forwards}
+@media (prefers-reduced-motion:reduce){
+  .i-fire::before,.total span:last-child::before,.p-total::before,.btn-primary::before,.btn-sage::before,.btn-primary,.btn-sage,.item.new,.spark{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>ATATÜRK CD. FİRE TAKİP</h1>
+    <span class="status off" id="status">…</span>
+  </header>
+
+  <div id="legacyBanner"></div>
+
+  <div class="box">
+    <h3>Yeni Kayıt</h3>
+    <input type="text" id="pCode" placeholder="Ürün kodu" inputmode="numeric" oninput="checkCode()">
+    <input type="text" id="pName" placeholder="Ürün adı">
+    <input type="text" id="pQty" placeholder="Ürün miktarı" inputmode="decimal">
+    <div class="seg" id="unitBtns" style="margin:4px 0"></div>
+    <div class="chips" id="gramChips" style="display:none">
+      <button onclick="setQty(100)">100g</button>
+      <button onclick="setQty(250)">250g</button>
+      <button onclick="setQty(500)">500g</button>
+      <button onclick="setQty(1000)">1 kg</button>
+    </div>
+    <input type="text" id="pPrice" placeholder="Birim fiyat (₺)" inputmode="decimal">
+
+    <div class="lbl">ORAN</div>
+    <div class="seg" id="rateBtns"></div>
+    <div class="lbl">KATEGORİ</div>
+    <div class="seg cats" id="catBtns"></div>
+
+    <button class="btn btn-primary" style="margin-top:8px" onclick="addItem()">LİSTEYE EKLE</button>
+  </div>
+
+  <div class="box" id="pendingBox"></div>
+  <button class="btn btn-sage" style="margin-bottom:22px" onclick="openArchiveModal()">ONAYLA ve DÖNEME KAYDET</button>
+
+  <div class="box">
+    <h3>📂 Arşiv <small id="archCount"></small></h3>
+    <input type="text" id="search" placeholder="🔍 Arşivde ürün ara…" oninput="renderArchive()">
+    <div id="archiveList"></div>
+  </div>
+</div>
+
+<!-- Dönem modalı -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet">
+    <h3 id="mTitle">Dönemi Kaydet</h3>
+    <p id="mDesc"></p>
+    <input type="text" id="mName" placeholder="Dönem adı">
+    <div class="row2">
+      <div><div class="lbl">BAŞLANGIÇ</div><input type="date" id="mStart"></div>
+      <div><div class="lbl">BİTİŞ</div><input type="date" id="mEnd"></div>
+    </div>
+    <div class="row2" style="margin-top:10px">
+      <button class="btn btn-soft" onclick="closeModal()">Vazgeç</button>
+      <button class="btn btn-primary" onclick="confirmModal()">Kaydet</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeFirestore, persistentLocalCache, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ============ FIREBASE AYARI ============
+   Firebase konsolundan Web app config'ini buraya yapıştır.
+   Boş bırakırsan arşiv geçici olarak bu cihazda (local) tutulur. */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "YOUR_APP_ID"
+};
+const COLLECTION = "fire_donemler";
+/* ======================================== */
+
+const CATS = ['Et','Tavuk','SKT','Mağaza','Spot','Sebze'];
+const RATES = [[1.01,'%1'],[1.10,'%10'],[1.20,'%20']];
+const UNITS = ['Adet','Gram'];
+
+const useFirebase = !firebaseConfig.apiKey.startsWith("YOUR_");
+let db = null;
+if (useFirebase) {
+  const app = initializeApp(firebaseConfig);
+  db = initializeFirestore(app, { localCache: persistentLocalCache() });
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const money = n => (n || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '₺';
+const fmtDate = ms => new Date(ms).toLocaleDateString('tr-TR', {day:'numeric', month:'short', year:'numeric'});
+const fmtDT = ms => new Date(ms).toLocaleString('tr-TR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
+const toInput = ms => { const d = new Date(ms); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const fromInput = (s, end) => new Date(s + (end ? 'T23:59:59' : 'T00:00:00')).getTime();
+const num = v => parseFloat(String(v).replace(',', '.'));
+const fireOf = i => ((i.unit === 'Gram' ? i.qty / 1000 : i.qty) * i.price) / i.rate;
+
+/* ---------- state ---------- */
+let unit = 'Adet', rate = 1.01, cat = 'Et';
+let pending = JSON.parse(localStorage.getItem('pending') || '[]');
+pending.forEach(i => { if (!i.id) i.id = uid(); if (!i.ts) i.ts = Date.now(); });
+let periods = [];
+let editing = null;       // {scope, id}
+let openPeriods = new Set();
+let modalMode = null;     // {type:'new'} | {type:'edit', id}
+
+const PEND = "fire_bekleyen";
+let dirty = false;
+const flush = () => { if (dirty) { dirty = false; renderPending(); renderArchive(); } };
+async function savePend(i) {
+  if (useFirebase) {
+    try { await setDoc(doc(db, PEND, i.id), JSON.parse(JSON.stringify(i))); }
+    catch (e) { console.error(e); toast('Kaydedilemedi: ' + (e.code || e.message)); }
+  } else localStorage.setItem('pending', JSON.stringify(pending));
+}
+async function removePend(id) {
+  if (useFirebase) { try { await deleteDoc(doc(db, PEND, id)); } catch (e) { toast('Silinemedi'); } }
+  else { pending = pending.filter(i => i.id !== id); localStorage.setItem('pending', JSON.stringify(pending)); }
+}
+// eski yerel bekleyenleri bir kereliğine ortak listeye taşı
+if (useFirebase && pending.length) {
+  const old = pending; pending = [];
+  old.forEach(i => savePend(i));
+  localStorage.removeItem('pending');
+}
+
+/* ---------- storage (firebase / local) ---------- */
+function sortPeriods() { periods.sort((a, b) => (b.end || 0) - (a.end || 0)); }
+async function savePeriod(p) {
+  p.total = p.items.reduce((s, i) => s + i.fire, 0);
+  p.updatedAt = Date.now();
+  if (useFirebase) {
+    try { await setDoc(doc(db, COLLECTION, p.id), JSON.parse(JSON.stringify(p))); }
+    catch (e) { console.error(e); toast('Kaydedilemedi: ' + (e.code || e.message)); }
+  } else {
+    const k = periods.findIndex(x => x.id === p.id);
+    if (k >= 0) periods[k] = p; else periods.push(p);
+    localStorage.setItem('fire_periods', JSON.stringify(periods));
+    sortPeriods(); renderArchive();
+  }
+}
+async function removePeriod(id) {
+  if (useFirebase) { try { await deleteDoc(doc(db, COLLECTION, id)); } catch (e) { toast('Silinemedi'); } }
+  else { periods = periods.filter(p => p.id !== id); localStorage.setItem('fire_periods', JSON.stringify(periods)); renderArchive(); }
+}
+if (useFirebase) {
+  $('status').textContent = '☁ Firebase'; $('status').classList.remove('off');
+  onSnapshot(collection(db, COLLECTION), snap => {
+    periods = snap.docs.map(d => d.data()); sortPeriods();
+    editing ? dirty = true : renderArchive();
+  }, err => { console.error(err); toast('Firebase okuma hatası: ' + err.code); });
+  onSnapshot(collection(db, PEND), snap => {
+    pending = snap.docs.map(d => d.data()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    editing ? dirty = true : renderPending();
+  }, err => { console.error(err); toast('Firebase okuma hatası: ' + err.code); });
+} else {
+  $('status').textContent = '⚠ Yerel mod'; $('status').title = 'firebaseConfig doldurulmadı';
+  periods = JSON.parse(localStorage.getItem('fire_periods') || '[]'); sortPeriods();
+}
+
+/* ---------- UI helpers ---------- */
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+window.toast = toast;
+
+function buildSeg(id, arr, getOn, onPick) {
+  $(id).innerHTML = arr.map(([v, l]) => `<button class="${getOn(v) ? 'on' : ''}" data-v="${v}">${l}</button>`).join('');
+  $(id).querySelectorAll('button').forEach((b, k) => b.onclick = () => { onPick(arr[k][0]); drawSegs(); });
+}
+function drawSegs() {
+  buildSeg('unitBtns', UNITS.map(u => [u, u]), v => v === unit, v => { unit = v; $('gramChips').style.display = unit === 'Gram' ? 'flex' : 'none'; });
+  buildSeg('rateBtns', RATES, v => v === rate, v => rate = v);
+  buildSeg('catBtns', CATS.map(c => [c, c]), v => v === cat, v => cat = v);
+}
+drawSegs();
+window.setQty = v => { $('pQty').value = v; };
+
+window.checkCode = () => {
+  const c = $('pCode').value.trim(); if (!c) return;
+  let f = pending.find(i => i.code === c);
+  if (!f) for (const p of periods) { f = p.items.find(i => i.code === c); if (f) break; }
+  if (f) {
+    $('pName').value = f.name;
+    if (!$('pPrice').value && f.price) $('pPrice').value = f.price;
+    if (f.cat) { cat = f.cat; drawSegs(); }
+  }
+};
+
+/* ---------- add ---------- */
+window.addItem = () => {
+  const p = num($('pPrice').value), q = num($('pQty').value);
+  if (!(p >= 0) || !(q > 0)) { toast('Fiyat ve miktar gir'); return; }
+  const now = Date.now();
+  const entry = { code: $('pCode').value.trim(), name: $('pName').value.trim() || 'İsimsiz ürün', price: p, qty: q, unit, rate, cat, ts: now };
+  entry.fire = fireOf(entry);
+  const hEntry = { ts: now, qty: q, unit, price: p };
+  const exist = entry.code ? pending.find(i => i.code === entry.code && i.unit === unit) : null;
+  if (exist) { exist.qty += q; exist.fire += entry.fire; exist.price = p; exist.history.push(hEntry); }
+  else pending.push({ ...entry, id: uid(), history: [hEntry] });
+  savePend(exist || pending[pending.length - 1]); renderPending();
+  ['pCode', 'pName', 'pPrice', 'pQty'].forEach(i => $(i).value = '');
+  if (document.activeElement) document.activeElement.blur();
+  toast('Eklendi ✓');
+};
+
+/* ---------- item render (pending + archive aynı kod) ---------- */
+function itemHTML(i, scope) {
+  const key = scope + '_' + i.id;
+  if (editing && editing.scope === scope && editing.id === i.id) {
+    return `<div class="item editing">
+      <input id="e_name" value="${esc(i.name)}" placeholder="Ürün ismi">
+      <input id="e_code" value="${esc(i.code)}" placeholder="Barkod" inputmode="numeric">
+      <div class="row2">
+        <input id="e_price" value="${i.price}" placeholder="Fiyat" inputmode="decimal">
+        <input id="e_qty" value="${i.qty}" placeholder="Miktar" inputmode="decimal">
+      </div>
+      <div class="row2">
+        <select id="e_unit">${UNITS.map(u => `<option ${u === i.unit ? 'selected' : ''}>${u}</option>`).join('')}</select>
+        <select id="e_rate">${RATES.map(([v, l]) => `<option value="${v}" ${v === i.rate ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      </div>
+      <select id="e_cat">${CATS.map(c => `<option ${c === i.cat ? 'selected' : ''}>${c}</option>`).join('')}</select>
+      <div class="acts">
+        <button onclick="cancelEdit()">Vazgeç</button>
+        <button style="background:var(--sage);color:#fff" onclick="saveEdit('${scope}','${i.id}')">Kaydet</button>
+      </div>
+    </div>`;
+  }
+  const hist = (i.history || []).map(h => `<div>${h.ts ? fmtDT(h.ts) : esc(h.date || '')} — ${h.edited ? '✎ düzenlendi: ' : ''}${h.qty}${h.unit} × ${h.price}₺</div>`).join('');
+  return `<div class="item">
+    <div onclick="document.getElementById('h_${key}').classList.toggle('show')" style="cursor:pointer">
+      <div class="i-top">
+        <span class="i-name">${i.code ? `<span class="code">${esc(i.code)}</span> ` : ''}${esc(i.name)}</span>
+        <span class="tag cat">${esc(i.cat)}</span>
+      </div>
+      <div class="i-sub">
+        <span>${i.qty} ${i.unit}</span>
+        <span>×</span>
+        <span>${i.price}₺</span>
+        <span class="tag rate">%${Math.round((i.rate - 1) * 100)}</span>
+        <span class="i-fire" style="margin-left:auto">${money(i.fire)}</span>
+      </div>
+    </div>
+    <div class="hist" id="h_${key}">${hist || '—'}</div>
+    <div class="acts">
+      <button onclick="startEdit('${scope}','${i.id}')">✎ Düzenle</button>
+      <button class="del" onclick="delItem('${scope}','${i.id}')">Sil</button>
+    </div>
+  </div>`;
+}
+
+function summary(items) {
+  const g = {}; let t = 0;
+  items.forEach(i => { g[i.cat] = (g[i.cat] || 0) + i.fire; t += i.fire; });
+  return { g, t };
+}
+function sumsHTML(items) {
+  const { g, t } = summary(items);
+  return `<div class="sums">${Object.entries(g).map(([k, v]) => `<span>${esc(k)}: ${money(v)}</span>`).join('')}</div>
+          <div class="total"><span>TOPLAM</span><span>${money(t)}</span></div>`;
+}
+
+function renderPending() {
+  $('pendingBox').innerHTML = `<h3>⏳ Bekleyenler <small>${pending.length} kalem</small></h3>` +
+    (pending.length ? pending.map(i => itemHTML(i, 'p')).join('') + sumsHTML(pending) : '<div class="empty">Henüz kayıt yok</div>');
+}
+
+function renderArchive() {
+  const f = $('search').value.trim().toLowerCase();
+  $('archCount').textContent = periods.length ? periods.length + ' dönem' : '';
+  let out = '';
+  periods.forEach(p => {
+    const items = f ? p.items.filter(i => (i.name + ' ' + i.code).toLowerCase().includes(f)) : p.items;
+    if (f && !items.length) return;
+    const open = openPeriods.has(p.id) || !!f || (editing && editing.scope === p.id);
+    out += `<div class="period">
+      <div class="p-head" onclick="togglePeriod('${p.id}')">
+        <div><div class="p-name">${esc(p.name)}</div><div class="p-date">${fmtDate(p.start)} – ${fmtDate(p.end)}</div></div>
+        <div class="p-total">${money(p.items.reduce((s, i) => s + i.fire, 0))}<small>${p.items.length} kalem</small></div>
+      </div>
+      <div class="p-body ${open ? 'show' : ''}">
+        ${items.map(i => itemHTML(i, p.id)).join('')}
+        ${sumsHTML(items)}
+        <div class="p-acts">
+          <button onclick="copySummary('${p.id}')">📋 Kopyala</button>
+          <button onclick="openEditPeriod('${p.id}')">Ad/Tarih</button>
+          <button class="del" onclick="delPeriod('${p.id}')">Dönemi Sil</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  $('archiveList').innerHTML = out || '<div class="empty">Arşivde dönem yok</div>';
+  renderLegacy();
+}
+window.renderArchive = renderArchive;
+window.togglePeriod = id => { openPeriods.has(id) ? openPeriods.delete(id) : openPeriods.add(id); renderArchive(); };
+
+/* ---------- edit (yerinde) ---------- */
+const getList = scope => scope === 'p' ? pending : (periods.find(p => p.id === scope) || {items: []}).items;
+window.startEdit = (scope, id) => { editing = {scope, id}; scope === 'p' ? renderPending() : renderArchive(); };
+window.cancelEdit = () => { const s = editing && editing.scope; editing = null; s === 'p' ? renderPending() : renderArchive(); flush(); };
+window.saveEdit = async (scope, id) => {
+  const i = getList(scope).find(x => x.id === id); if (!i) return;
+  const price = num($('e_price').value), qty = num($('e_qty').value);
+  if (!(price >= 0) || !(qty > 0)) { toast('Fiyat ve miktar geçersiz'); return; }
+  const changed = price !== i.price || qty !== i.qty || $('e_unit').value !== i.unit;
+  i.name = $('e_name').value.trim() || i.name; i.code = $('e_code').value.trim();
+  i.price = price; i.qty = qty; i.unit = $('e_unit').value; i.rate = parseFloat($('e_rate').value); i.cat = $('e_cat').value;
+  i.fire = fireOf(i);
+  if (changed) (i.history = i.history || []).push({ ts: Date.now(), qty, unit: i.unit, price, edited: true });
+  editing = null;
+  if (scope === 'p') { savePend(i); renderPending(); }
+  else { await savePeriod(periods.find(p => p.id === scope)); if (useFirebase) renderArchive(); }
+  flush();
+  toast('Güncellendi ✓');
+};
+window.delItem = async (scope, id) => {
+  if (!confirm('Bu kayıt silinsin mi?')) return;
+  if (scope === 'p') { pending = pending.filter(i => i.id !== id); renderPending(); await removePend(id); }
+  else { const p = periods.find(x => x.id === scope); p.items = p.items.filter(i => i.id !== id); await savePeriod(p); }
+};
+
+/* ---------- dönem modalı ---------- */
+function showModal(title, desc, name, start, end) {
+  $('mTitle').textContent = title; $('mDesc').textContent = desc;
+  $('mName').value = name; $('mStart').value = toInput(start); $('mEnd').value = toInput(end);
+  $('modal').classList.add('show');
+}
+window.closeModal = () => $('modal').classList.remove('show');
+window.openArchiveModal = () => {
+  if (!pending.length) { toast('Bekleyen kayıt yok'); return; }
+  const start = Math.min(...pending.map(i => i.ts || Date.now())), end = Date.now();
+  const nm = fmtDate(start).replace(/ \d{4}$/, '') + ' – ' + fmtDate(end);
+  modalMode = {type: 'new'};
+  showModal('Dönemi Kaydet', `${pending.length} kalem · ${money(summary(pending).t)} arşive aktarılacak`, nm, start, end);
+};
+window.openEditPeriod = id => {
+  const p = periods.find(x => x.id === id); modalMode = {type: 'edit', id};
+  showModal('Dönemi Düzenle', '', p.name, p.start, p.end);
+};
+window.confirmModal = async () => {
+  const name = $('mName').value.trim() || 'Dönem';
+  const start = fromInput($('mStart').value, false), end = fromInput($('mEnd').value, true);
+  if (modalMode.type === 'new') {
+    const p = { id: uid(), name, start, end, createdAt: Date.now(), items: pending.map(({...i}) => i) };
+    const old = pending; pending = []; renderPending();
+    await savePeriod(p); openPeriods.add(p.id);
+    for (const i of old) await removePend(i.id);
+    if (!useFirebase) renderArchive();
+    toast('Döneme kaydedildi ✓');
+  } else {
+    const p = periods.find(x => x.id === modalMode.id); p.name = name; p.start = start; p.end = end;
+    await savePeriod(p); if (useFirebase) renderArchive();
+  }
+  closeModal();
+};
+window.delPeriod = async id => {
+  const p = periods.find(x => x.id === id);
+  if (!confirm(`"${p.name}" dönemi tamamen silinsin mi?`)) return;
+  await removePeriod(id);
+};
+window.copySummary = id => {
+  const p = periods.find(x => x.id === id), { g, t } = summary(p.items);
+  const txt = `${p.name} (${fmtDate(p.start)} – ${fmtDate(p.end)})\n` +
+    Object.entries(g).map(([k, v]) => `${k}: ${money(v)}`).join('\n') + `\nTOPLAM: ${money(t)}`;
+  navigator.clipboard.writeText(txt).then(() => toast('Özet kopyalandı'), () => toast('Kopyalanamadı'));
+};
+
+/* ---------- eski local arşiv aktarımı ---------- */
+function renderLegacy() {
+  const old = JSON.parse(localStorage.getItem('archive') || '[]');
+  $('legacyBanner').innerHTML = (old.length && !localStorage.getItem('archive_migrated'))
+    ? `<div class="banner"><span>Bu cihazda eski yerel arşiv var (${old.length} kalem).</span><button onclick="migrateOld()">Döneme aktar</button></div>` : '';
+}
+window.migrateOld = async () => {
+  const old = JSON.parse(localStorage.getItem('archive') || '[]'); const now = Date.now();
+  old.forEach(i => { if (!i.id) i.id = uid(); i.ts = i.ts || now; });
+  await savePeriod({ id: uid(), name: 'Eski arşiv', start: now, end: now, createdAt: now, items: old });
+  localStorage.setItem('archive_migrated', '1'); renderLegacy(); toast('Eski arşiv aktarıldı ✓');
+};
+
+/* ---------- ateş efekti ---------- */
+function burst(el) {
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const em = ['🍗', '🥬', '🥩', '🧀', '🍞', '🥛', '🍅', '🥕'];
+  for (let k = 0; k < 7; k++) {
+    const s = document.createElement('span'); s.className = 'spark'; s.textContent = em[Math.floor(Math.random() * em.length)];
+    s.style.left = (cx - 8 + (Math.random() - .5) * r.width * .7) + 'px'; s.style.top = (r.top - 4) + 'px';
+    s.style.setProperty('--dx', ((Math.random() - .5) * 40) + 'px');
+    s.style.setProperty('--dy', (50 + Math.random() * 60) + 'px');
+    s.style.setProperty('--rot', ((Math.random() - .5) * 240) + 'deg');
+    s.style.animationDelay = (k * 0.05) + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1200);
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.btn-primary,button.btn-sage');
+  if (b) burst(b);
+});
+// yeni eklenen kalem "tutuşsun"
+let lastCount = -1;
+const _rp = renderPending;
+renderPending = function () {
+  _rp();
+  const last = pending[pending.length - 1];
+  if (lastCount >= 0 && pending.length > lastCount && last && Date.now() - (last.ts || 0) < 8000) {
+    const items = $('pendingBox').querySelectorAll('.item'); const el = items[items.length - 1];
+    if (el) el.classList.add('new');
+  }
+  lastCount = pending.length;
+};
+
+renderPending(); renderArchive();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
